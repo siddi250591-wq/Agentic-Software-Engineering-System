@@ -230,4 +230,4 @@ one boundary, not complete multi-tenant isolation.
 Upload this folder's source files, README, explanation and example evidence to a
 public GitHub repository. Do not upload API keys, `.env`, local databases or any
 employer code. HR requested the repository link; a publicly deployed service is
-not required by the assignment. This package has not been published to GitHub.
+not required by the assignment. 

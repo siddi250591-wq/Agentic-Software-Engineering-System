@@ -1,0 +1,4 @@
+Make our URL system better.
+
+Clarification: Build the reference URL shortener with HTTP APIs, SQLite persistence
+and total click counts. Defer additional features.

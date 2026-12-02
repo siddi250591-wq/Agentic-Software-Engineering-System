@@ -1,0 +1,15 @@
+test_ambiguity_blocks (test_workflow.WorkflowTests.test_ambiguity_blocks) ... ok
+test_brownfield_preserves_input (test_workflow.WorkflowTests.test_brownfield_preserves_input) ... ok
+test_clarification_allows_planning (test_workflow.WorkflowTests.test_clarification_allows_planning) ... ok
+test_delivery_rejection_is_recorded (test_workflow.WorkflowTests.test_delivery_rejection_is_recorded) ... ok
+test_docs_scope_preserves_application (test_workflow.WorkflowTests.test_docs_scope_preserves_application) ... ok
+test_greenfield (test_workflow.WorkflowTests.test_greenfield) ... ok
+test_live_cannot_simulate_approval (test_workflow.WorkflowTests.test_live_cannot_simulate_approval) ... ok
+test_plan_rejection_stops_generation (test_workflow.WorkflowTests.test_plan_rejection_stops_generation) ... ok
+test_repair_runs_once_and_tests_stay_frozen (test_workflow.WorkflowTests.test_repair_runs_once_and_tests_stay_frozen) ... ok
+test_setup_failure_does_not_trigger_repair (test_workflow.WorkflowTests.test_setup_failure_does_not_trigger_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.465s
+
+OK

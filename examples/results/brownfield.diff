@@ -1,0 +1,11 @@
+--- before/app.py
++++ after/app.py
+@@ -9,7 +9,7 @@
+ from urllib.parse import urlsplit
+ 
+ # The brownfield example starts with this flag set to False.
+-ENABLE_ANALYTICS = False
++ENABLE_ANALYTICS = True
+ 
+ 
+ class Store:

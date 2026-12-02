@@ -1,0 +1,124 @@
+{
+  "requirement": "Add a statistics API to the existing URL shortener without changing redirects.",
+  "mode": "demo",
+  "scope": "feature",
+  "status": "approved",
+  "steps": [
+    {
+      "step": "Plan",
+      "detail": "Requirement, assumptions, impacted functions and dependencies recorded."
+    },
+    {
+      "step": "Contract",
+      "detail": "Both generation roles will use the same supplied API contract."
+    },
+    {
+      "step": "Generate",
+      "detail": "Code and tests are ready. Neither role receives the other role's new output."
+    },
+    {
+      "step": "Validate",
+      "detail": "PASS"
+    },
+    {
+      "step": "Review",
+      "detail": "Inspect project files, changes.diff and summary.json, including test logs."
+    },
+    {
+      "step": "Complete",
+      "detail": "A reviewable engineering candidate is ready."
+    }
+  ],
+  "validation": [
+    {
+      "passed": true,
+      "kind": "tests",
+      "tests_run": 7,
+      "log": "test_click_count (test_app.ServiceTests.test_click_count) ... ok\ntest_concurrent_clicks (test_app.ServiceTests.test_concurrent_clicks) ... ok\ntest_create_and_resolve (test_app.ServiceTests.test_create_and_resolve) ... ok\ntest_http_lifecycle (test_app.ServiceTests.test_http_lifecycle) ... ok\ntest_invalid_urls (test_app.ServiceTests.test_invalid_urls) ... ok\ntest_missing_code (test_app.ServiceTests.test_missing_code) ... ok\ntest_persistence (test_app.ServiceTests.test_persistence) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.521s\n\nOK\n"
+    }
+  ],
+  "approvals": [
+    {
+      "stage": "plan",
+      "simulated": true
+    },
+    {
+      "stage": "delivery",
+      "simulated": true
+    }
+  ],
+  "plan": {
+    "problem": "Add a statistics API to the existing URL shortener without changing redirects.",
+    "questions": [],
+    "assumptions": [
+      "SQLite is sufficient for a local prototype.",
+      "Analytics means total successful resolution requests, not unique visitors.",
+      "Authentication, expiry and public deployment are outside this prototype."
+    ],
+    "architecture": "HTTP handler -> Store -> SQLite. For future scale, use stateless API instances, shared storage, a cache and asynchronous analytics.",
+    "impacted_code": [
+      "Handler.do_GET exposes statistics; Store.stats reads existing click counts; Store.resolve must continue to redirect and count requests."
+    ],
+    "tasks": [
+      "Agree the API contract.",
+      "Generate application code and tests from that contract.",
+      "Run validation; repair code once if tests fail.",
+      "Write documentation and review the result."
+    ],
+    "risks": [
+      "SQLite serializes writes and limits throughput.",
+      "Public redirects need abuse controls and rate limiting.",
+      "Generated tests can miss mistakes; human review is still necessary."
+    ],
+    "source_functions": [
+      "Handler",
+      "Store",
+      "__init__",
+      "connection",
+      "create",
+      "do_GET",
+      "do_POST",
+      "log_message",
+      "make_server",
+      "reply",
+      "resolve",
+      "stats"
+    ],
+    "dependencies": {
+      "contract": [
+        "approved plan"
+      ],
+      "code": [
+        "contract"
+      ],
+      "tests": [
+        "contract"
+      ],
+      "validation": [
+        "code",
+        "tests"
+      ],
+      "repair": [
+        "failed validation"
+      ],
+      "review": [
+        "passed validation",
+        "documentation"
+      ]
+    }
+  },
+  "artifacts": [
+    "project/app.py",
+    "project/test_app.py",
+    "project/API.md",
+    "project/README.md",
+    "plan.json",
+    "changes.diff"
+  ],
+  "limitations": [
+    "Single-host SQLite prototype; production scalability is not demonstrated.",
+    "Demo uses templates and a fixed repair rule; live mode uses model calls.",
+    "Live execution needs Docker. The input application is never modified.",
+    "Approval is an interactive local decision, not authenticated enterprise access control."
+  ]
+}
